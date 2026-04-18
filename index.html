@@ -11,7 +11,7 @@
       sizes="32x32"
       href="./assets/images/favicon-32x32.png"
     />
-    <!-- External styleheet -->
+    <!-- External stylesheet -->
     <link rel="stylesheet" href="style.css" />
 
     <title>Frontend Mentor | Age calculator app</title>
@@ -29,6 +29,8 @@
                 name="day"
                 placeholder="DD"
                 autocomplete="off"
+                min="1"
+                max="31"
               />
               <span class="error__day"></span>
             </label>
@@ -40,6 +42,8 @@
                 name="month"
                 placeholder="MM"
                 autocomplete="off"
+                min="1"
+                max="12"
               />
               <span class="error__month"></span>
             </label>
@@ -51,6 +55,7 @@
                 name="year"
                 placeholder="YYYY"
                 autocomplete="off"
+                min="1900"
               />
               <span class="error__year"></span>
             </label>

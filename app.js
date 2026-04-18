@@ -96,7 +96,8 @@ function validateForm() {
     let years = currentDate.getFullYear() - birthDate.getFullYear();
 
     if (days < 0) {
-      days = days + 30;
+      const prevMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 0);
+      days = days + prevMonth.getDate();
       months--;
     }
 
@@ -115,14 +116,15 @@ function validateForm() {
 function animateValue(val, elem) {
   let current = 0;
   let interval = setInterval(function () {
-    // Animate value if it's greater than 0
-    if (val > 0) {
+    if (val >= 0) {
       current += 1;
+    } else {
+      current -= 1;
     }
 
     elem.textContent = current;
 
-    if (current >= val) {
+    if ((val >= 0 && current >= val) || (val < 0 && current <= val)) {
       clearInterval(interval);
     }
   }, 100);
